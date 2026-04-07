@@ -25,7 +25,7 @@ export function ProductsClient({
   const category = searchParams.get("category") ?? "";
   const page = Number(searchParams.get("page") ?? "1");
 
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["products", search, category, page],
     queryFn: () => getProducts({ search, category, page }),
     initialData: !search && !category && page === 1 ? initialData : undefined,
